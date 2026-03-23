@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Paola ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Pantalla inicio */
+#inicio {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(black, #1a001a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#inicio button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Contenido */
+.container {
+    padding: 30px;
+    display: none;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* Botones */
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Corazones */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Pantalla inicio -->
+<div id="inicio">
+    <h1>Para vos, Paola ❤️</h1>
+    <p>Toca para empezar…</p>
+    <button onclick="empezar()">Entrar 💘</button>
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="thereason.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Contenido -->
+<div class="container" id="contenido">
+
+    <h1>Para vos 💖</h1>
+
+    <button onclick="mostrarCarta()">Leer carta 💌</button>
+
+    <div id="carta" class="card" style="display:none;">
+        <p>
+        Paola,<br><br>
+
+        Desde que estuviste aquí en diciembre… nada volvió a ser igual.<br><br>
+
+        Porque ese día dejaste de ser solo alguien en una pantalla…<br>
+        te volviste real para mí, alguien a quien pude abrazar, mirar y sentir cerca.<br><br>
+
+        Y desde entonces, aunque estés lejos… yo sigo sintiéndote aquí.<br><br>
+
+        Te extraño, sí… pero más fuerte que eso es lo que siento por vos.<br><br>
+
+        No cualquiera hace que la distancia se sienta así…<br>
+        vos sí.<br><br>
+
+        No sos cualquier persona… sos alguien que marcó mi vida.<br><br>
+
+        Y pase lo que pase… voy a estar para vos.<br><br>
+
+        Te quiero ❤️
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Tiempo juntos ⏳</h2>
+        <p>1 año y 6 días 💕</p>
+    </div>
+
+</div>
+
+<script>
+
+function empezar() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("contenido").style.display = "block";
+    document.getElementById("musica").play();
+
+    generarCorazones();
+}
+
+function mostrarCarta() {
+    document.getElementById("carta").style.display = "block";
+}
+
+function generarCorazones() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
